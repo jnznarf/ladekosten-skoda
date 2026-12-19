@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="de" data-fahrzeug="skoda">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self' https://*.supabase.co; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<meta name="format-detection" content="telephone=no">
+<title>Ladekosten Skoda</title>
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="icons/icon-192.png">
+<link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Skoda">
+<meta name="theme-color" content="#f3f4f6" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#12151b" media="(prefers-color-scheme: dark)">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#f3f4f6,#12151b);--card:light-dark(#fff,#1a1f28);--ink:light-dark(#1b2230,#e6e9ef);--soft:light-dark(#5d6676,#9aa3b2);
+--line:light-dark(#d5d9e0,#2f3845);--teal:light-dark(#24529c,#7fa9ee);--claret:light-dark(#b4232f,#f0737c);--bar:light-dark(#dbe5f7,#24375a);--ok:light-dark(#1f7a4d,#5cc58f)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:20px 48px;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));margin:0 auto}
+header{display:flex;flex-wrap:wrap;align-items:center;gap:8px 16px;position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line);
+padding:10px max(5vw,16px,env(safe-area-inset-right,0px)) 10px max(5vw,16px,env(safe-area-inset-left,0px))}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:6}
+.brand{font-weight:800;font-size:18px;margin-right:auto;white-space:nowrap}
+nav{display:flex;gap:4px;overflow-x:auto;scrollbar-width:none;max-width:100%}
+nav a{flex:none;padding:10px 14px;border-radius:22px;color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;min-height:44px;display:flex;align-items:center}
+nav a[aria-current]{background:var(--ink);color:var(--bg)}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.05;font-weight:800;margin:18px 0 6px;letter-spacing:-.01em}
+h2{font-size:21px;font-weight:800;margin:34px 0 10px}
+h3{font-size:16px;margin:18px 0 8px}
+p{margin:6px 0}
+.sub{color:var(--soft);margin:0 0 18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:1px;background:var(--line);border-block:2px solid var(--ink);margin:14px 0}
+.kpi{background:var(--bg);padding:12px 14px}
+.kpi b{display:block;font-size:clamp(24px,3.4vw,34px);font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums}
+.kpi span{color:var(--soft);font-size:14px}
+.kpi.hl b{color:var(--teal)}
+.tab{overflow-x:auto;background:var(--card);border:1px solid var(--line);border-radius:8px}
+table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums;font-size:15px}
+th,td{padding:8px 10px;text-align:right;border-bottom:1px solid var(--line);white-space:nowrap}
+th:first-child,td:first-child,.l{text-align:left}
+th{font-size:13px;color:var(--soft);font-weight:600}
+tr.sum td{font-weight:800;border-top:2px solid var(--ink)}
+.bars{display:grid;gap:8px;margin:10px 0}
+.bar{display:grid;grid-template-columns:minmax(0,8.5em) minmax(0,1fr) 6em;gap:10px;align-items:center;font-size:15px}
+.bar i{display:block;height:22px;background:var(--teal);border-radius:3px}
+.bar i.c{background:var(--claret)}
+.bar em{font-style:normal;text-align:right;font-weight:600;font-variant-numeric:tabular-nums}
+.note{color:var(--soft);font-size:14px;margin:8px 0}
+.empty{background:var(--card);border:1px dashed var(--soft);border-radius:8px;padding:22px;margin:16px 0}
+button,.btn{font:inherit;font-weight:600;font-size:15px;min-height:44px;padding:9px 16px;border-radius:8px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;gap:6px}
+button.pri{background:var(--ink);color:var(--bg)}
+button.del{border-color:var(--claret);color:var(--claret)}
+button.mini{min-height:36px;padding:4px 10px;font-size:14px}
+button:disabled{opacity:.45;cursor:default}
+:focus-visible{outline:3px solid var(--teal);outline-offset:2px}
+input,select,textarea{font:inherit;font-size:16px;padding:9px 10px;border:1.5px solid var(--line);border-radius:6px;background:var(--card);color:var(--ink);min-height:44px;width:100%}
+td input,td select{min-height:38px;padding:5px 6px;font-size:15px;min-width:5.5em}
+label{display:grid;grid-template-rows:1fr auto;align-items:end;gap:4px;font-size:14px;color:var(--soft);font-weight:600}
+.form{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;background:var(--card);border:1px solid var(--line);border-radius:8px;padding:16px;margin:10px 0}
+.form .full{grid-column:1/-1}
+.drop{display:block;border:2px dashed var(--teal);border-radius:12px;padding:34px 20px;text-align:center;background:var(--card);cursor:pointer;margin:14px 0}
+.upgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:14px;margin:14px 0}
+.upgrid .drop,.upgrid .form{margin:0}.upgrid .drop{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px}
+.drop strong{display:block;font-size:20px;font-weight:800;color:var(--teal)}
+.drop.on{background:var(--bar)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:16px;margin:12px 0}
+.card h3{margin-top:0}
+.tag{display:inline-block;font-size:13px;font-weight:700;padding:2px 8px;border-radius:10px;background:var(--bar)}
+.tag.warn{background:var(--claret);color:#fff}
+.ok{color:var(--ok);font-weight:700}.bad{color:var(--claret);font-weight:700}
+.pr{border-left:4px solid var(--claret);background:var(--card);padding:10px 14px;margin:12px 0;border-radius:4px}
+.pr ul{margin:6px 0 4px;padding-left:20px}.pr-block b{color:var(--claret)}.pr-ok{border-left-color:var(--teal)}.pr-ok b{color:var(--teal)}
+.chk{display:flex;gap:10px;align-items:center;color:var(--ink);font-size:15px;margin-top:6px;min-height:44px}.chk input{width:22px;min-height:22px;height:22px}
+tr.dup td{background:light-dark(#fbd3dd,#4a1f2c)}
+details{margin:8px 0}summary{cursor:pointer;font-weight:600;padding:8px 0;min-height:44px;display:flex;align-items:center}
+a{color:var(--teal)}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(16px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:12px 18px;border-radius:10px;z-index:10;max-width:90vw;font-weight:600}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:0 28px}
+@media(max-width:600px){table{font-size:13px}th,td{padding:6px 7px}.stack thead{display:none}.stack tr{display:grid;padding-block:10px}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:8em;text-align:start;white-space:normal}.stack td::before{content:attr(data-l);float:inline-start;width:7.5em;margin-inline-start:-8em;white-space:normal;color:var(--soft)}.stack td:empty{display:none}.stack tr{border-bottom:1px solid var(--line);padding-inline:12px}.stack tr.sum{border-top:2px solid var(--ink)}.stack tr.sum td{border:0}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+[data-fahrzeug=skoda]{--teal:light-dark(#1f7a4d,#5cc58f);--bar:light-dark(#d9efe3,#1d4431)}
+header .logo,.karte .logo{height:40px;width:auto;padding:4px 7px;background:#fff;border:1px solid var(--line);border-radius:10px;justify-self:start}
+.brand{border-left:5px solid var(--teal);padding-left:10px}
+.tor{min-height:90dvh;display:grid;place-items:center;padding:max(24px,env(safe-area-inset-top)) 16px 24px}
+.karte{width:100%;max-width:400px;display:grid;gap:16px;padding:28px 24px;background:var(--card);border:1px solid var(--line);border-top:5px solid var(--teal);border-radius:14px}
+.karte h1{font-size:24px;margin:0}.karte label{grid-template-rows:auto auto}.karte button,.karte .btn{justify-content:center}
+.karte .link{border:0;color:var(--soft);font-weight:400}.karte .eyebrow{color:var(--soft);font-weight:600;margin:0}
+.meldung{color:var(--claret);margin:0}.meldung:empty{display:none}.meldung.gut{color:var(--soft)}
+#einrichten{display:grid;gap:12px}#qr{width:200px;height:200px;background:#fff;border-radius:10px;padding:8px;justify-self:center}
+#code{font-size:24px;letter-spacing:.25em;font-variant-numeric:tabular-nums}code{word-break:break-all;user-select:all}
+</style>
+<script src="vendor/supabase.js" defer></script>
+<script src="vendor/pdf.min.js" defer></script>
+<script src="vendor/jspdf.umd.min.js" defer></script>
+<script src="vendor/jspdf.plugin.autotable.min.js" defer></script>
+<script src="config.js" defer></script>
+<script src="daten.js" defer></script>
+<script src="app.js" defer></script>
+<script src="anmeldung.js" defer></script>
+</head>
+<body>
+<noscript><p>Die App benötigt JavaScript.</p></noscript>
+<main id="tor-laden" class="tor"><p class="note">Wird geladen …</p></main>
+<main id="tor-hinweis" class="tor" hidden><div class="karte"><img class="logo" src="icons/logo.png" alt="">
+  <p class="eyebrow">Ladekosten Skoda</p>
+  <h1 id="hinweisTitel"></h1>
+  <p id="hinweisText"></p><button id="hinweisKnopf" type="button" class="pri" hidden></button></div></main>
+<main id="tor-login" class="tor" hidden><form id="loginForm" class="karte"><img class="logo" src="icons/logo.png" alt="">
+  <p class="eyebrow">Ladekosten Skoda</p>
+  <h1>Anmelden</h1>
+  <label>E-Mail<input id="email" type="email" name="username" autocomplete="username" autocapitalize="none" required></label>
+  <label>Passwort<input id="passwort" type="password" name="password" autocomplete="current-password" required></label>
+  <p class="meldung" role="alert"></p><button class="pri">Weiter</button>
+  <button type="button" id="vergessen" class="link">Passwort vergessen?</button></form></main>
+<main id="tor-code" class="tor" hidden><form id="codeForm" class="karte"><img class="logo" src="icons/logo.png" alt="">
+  <p class="eyebrow">Ladekosten Skoda</p>
+  <h1 id="codeTitel"></h1>
+  <p id="codeText"></p>
+  <div id="einrichten" hidden><img id="qr" alt="QR-Code für die Code-App"><a id="otpLink" class="btn">Auf diesem Gerät einrichten</a>
+    <details><summary>Schlüssel von Hand eingeben</summary><code id="geheim"></code></details></div>
+  <label>6-stelliger Code<input id="code" name="code" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required></label>
+  <p class="meldung" role="alert"></p><button class="pri">Bestätigen</button>
+  <button type="button" class="link abmelden">Abbrechen</button></form></main>
+<main id="tor-neupw" class="tor" hidden><form id="pwForm" class="karte"><img class="logo" src="icons/logo.png" alt="">
+  <p class="eyebrow">Ladekosten Skoda</p>
+  <h1>Neues Passwort</h1>
+  <p class="note">Das Passwort gilt für das GCF-Portal und beide Ladekosten-Apps.</p>
+  <label>Neues Passwort (mindestens 12 Zeichen)<input id="pw1" type="password" autocomplete="new-password" minlength="12" required></label>
+  <label>Wiederholen<input id="pw2" type="password" autocomplete="new-password" minlength="12" required></label>
+  <p class="meldung" role="alert"></p><button class="pri">Speichern</button>
+  <button type="button" class="link abmelden">Abbrechen</button></form></main>
+
+<div id="app" hidden>
+<header>
+  <img class="logo" src="icons/logo.png" alt="">
+  <div class="brand">Ladekosten Skoda</div>
+  <button id="vollbild" class="mini" type="button" hidden aria-label="Vollbild">⤢ Vollbild</button>
+  <button type="button" class="mini abmelden">Abmelden</button>
+  <nav id="nav">
+    <a href="#uebersicht">Übersicht</a>
+    <a href="#laden">Laden</a>
+    <a href="#belege">Belege</a>
+    <a href="#kosten">Kosten &amp; km</a>
+    <a href="#export">Export</a>
+  </nav>
+</header>
+
+<div class="band">
+  <div class="row" style="justify-content:flex-end;margin-top:10px">
+    <label style="flex:0 0 150px">Zeitraum<select id="jahr"><option value="alle">Alle Jahre</option></select></label>
+  </div>
+  <section id="v-uebersicht"><h1>Kosten je Kilometer</h1><p class="sub">Daten werden geladen …</p></section>
+  <section id="v-laden" hidden></section>
+  <section id="v-belege" hidden>
+    <h1>Belege hochladen</h1>
+    <p class="sub">Lade-Rechnungen, Fahrtenbuch-Exporte und Fahrzeugbelege (Leasing, Versicherung, Werkstatt, Reifen …) als PDF oder Foto. Claude liest sie aus, du prüfst und übernimmst.</p>
+    <div class="upgrid">
+    <label class="drop" id="drop" for="datei"><strong>PDF oder Foto auswählen</strong><span>oder hierher ziehen · mehrere Dateien möglich</span>
+      <input type="file" id="datei" multiple accept="application/pdf,image/jpeg,image/png,image/webp,image/heic" hidden></label>
+    <form class="form" id="f-km2">
+      <h3 class="full" style="margin:0">Kilometerstand eingeben</h3>
+      <label>Monat<input name="monat" type="month" required></label>
+      <label>Kilometerstand am Monatsende<input name="stand" inputmode="numeric" placeholder="z. B. 9.850"></label>
+      <label>oder gefahrene km im Monat<input name="km" inputmode="numeric"></label>
+      <p class="full note" id="km-letzt" style="margin:0"></p>
+      <div class="row full"><button class="pri" type="submit">Kilometer speichern</button></div>
+    </form>
+    </div>
+    <p class="note" id="ki-hinweis"></p>
+    <div id="queue"></div>
+    <div id="pruefung"></div>
+    <h2>Erfasste Rechnungen und Belege</h2>
+    <div id="belegliste"></div>
+  </section>
+  <section id="v-kosten" hidden></section>
+  <section id="v-export" hidden></section>
+</div>
+</div>
+<div class="toast" id="toast" role="status" hidden></div>
+</body>
+</html>
