@@ -5,5 +5,6 @@ window.APP_CONFIG = {
   supabaseKey: "sb_publishable_AKWU_UrSEPSJOh35QRpGMQ_9n4jOHN2",
   fahrzeug: "skoda",
   titel: "Ladekosten Skoda",
-  modell: "Skoda"
+  modell: "Skoda",
+  portal: "https://jnznarf.github.io/portal/"
 };

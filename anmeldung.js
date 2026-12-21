@@ -40,7 +40,8 @@ async function abmelden(){
   zeige("laden");
   try { await Promise.race([sb.auth.signOut({scope: "local"}), new Promise(r => setTimeout(r, 3000))]); } catch {}
   sessionStorage.removeItem(SITZUNG); sessionStorage.removeItem(AKTIV);
-  location.replace(location.pathname);
+  // Nach dem Abmelden zurück zur Portalansicht
+  location.replace(C.portal || location.pathname);
 }
 const abgelaufen = () => { const t = +sessionStorage.getItem(AKTIV); return t > 0 && Date.now() - t > WARTEN; };
 function ablaufPruefen(){ if (sessionStorage.getItem(SITZUNG) && abgelaufen()) { abmelden(); return true; } return false; }
